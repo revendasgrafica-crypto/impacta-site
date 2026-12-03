@@ -171,3 +171,6 @@ body { padding-bottom: 5.5rem; }
 @media (hover: hover) { .contact dd a:hover span { text-decoration: underline; text-underline-offset: .25em; color: var(--accent); } }
 .contact .tnum { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .contact div { grid-template-columns: minmax(0,1fr); gap: .2rem; } .nav { gap: .85rem; } }
+
+.foot .wrap { justify-content: center; }
+.foot__links { justify-content: center; flex-wrap: wrap; }
