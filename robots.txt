@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rational-magenta-peafowl-46.hostingersite.com/sitemap.xml
