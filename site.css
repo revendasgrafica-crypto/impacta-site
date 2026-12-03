@@ -242,3 +242,10 @@ body { padding-bottom: 5.5rem; }
 .featured .story-card__more { color: #F7F4EF; }
 .stories-h { margin-bottom: 1.2rem; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
 @media (max-width: 800px) { .featured { grid-template-columns: minmax(0, 1fr); } }
+
+.visit { margin-top: 1.4rem; padding: clamp(1.4rem, 4vw, 2rem); border-radius: 14px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); display: grid; gap: .9rem; }
+.visit h2 { margin: 0 !important; }
+.visit__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: .3rem; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+@media (hover: hover) { .btn--ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); } }
+@media (max-width: 560px) { .visit__actions .btn { width: 100%; } }
