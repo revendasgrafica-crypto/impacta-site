@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telões de LED Impacta Mídia</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Conheça os telões de LED da Impacta Mídia na Estrada da Colônia, em Parelheiros e no Jardim Silveira.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@400..700&display=swap">
+<style>
+/* Layout: coluna única pensada para o celular. Vídeo vertical primeiro, depois onde ficam os telões, como funciona e o contato. */
+:root {
+  color-scheme: light;
+  --bg: #F7F4EF;
+  --surface: #EFEAE1;
+  --ink: #12142A;
+  --muted: #4C4F66;
+  --line: #DAD4C8;
+  --accent: #D9105A;
+  --accent-hover: #B80C4B;
+  --led: #F2A900;
+  --band: #12142A;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --text: "Geist", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: 100%; max-width: 64rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+h1, h2, h3 { font-family: var(--display); font-variation-settings: "wdth" 82; margin: 0; text-wrap: balance; letter-spacing: -0.03em; }
+h1 { font-size: clamp(2.2rem, 1.3rem + 4vw, 3.8rem); font-weight: 800; line-height: 1; }
+h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); font-weight: 780; line-height: 1.04; }
+h3 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); font-weight: 740; line-height: 1.1; letter-spacing: -0.02em; }
+p { margin: 0; text-wrap: pretty; }
+
+.top { padding-block: 1.1rem; }
+.top img { height: 2.3rem; width: auto; }
+
+.hero { padding-block: 1rem 3.5rem; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero__text { display: grid; gap: 1.2rem; }
+.lede { font-size: 1.2rem; color: var(--muted); max-width: 40ch; }
+.video { position: relative; border-radius: 16px; overflow: hidden; background: var(--band); box-shadow: 0 2px 4px rgba(18,20,42,.14), 0 24px 48px -16px rgba(18,20,42,.45); aspect-ratio: 9 / 16; width: 100%; max-width: 22rem; justify-self: center; }
+.video video { width: 100%; height: 100%; object-fit: cover; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .8rem 1.6rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 650; font-size: 1.05rem; text-decoration: none; border: 2px solid var(--accent); transition: background-color .16s, transform .14s; }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) { .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); } }
+
+.sec { padding-block: clamp(3rem, 7vw, 5rem); }
+.sec--band { background: var(--band); color: #F7F4EF; }
+.sec--surface { background: var(--surface); }
+.head { display: grid; gap: .8rem; max-width: 40rem; margin-bottom: 2rem; }
+.head p { color: var(--muted); font-size: 1.1rem; }
+.sec--band .head p { color: #C9CADB; }
+
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); }
+.place { display: grid; gap: 1rem; align-content: start; padding: 1.6rem; background: #1C1F3D; border-radius: 14px; border-top: 4px solid var(--led); }
+.place p { color: #C9CADB; }
+.place .num { font-family: var(--display); font-variation-settings: "wdth" 80; font-weight: 800; font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem); line-height: 1; color: #FFD43B; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.place .num small { display: block; margin-top: .3rem; font-family: var(--text); font-variation-settings: normal; font-weight: 500; font-size: .95rem; letter-spacing: 0; color: #C9CADB; }
+.specs { margin: 0; display: grid; }
+.specs div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .5rem; border-top: 1px solid rgba(247,244,239,.16); }
+.specs dt { color: #C9CADB; }
+.specs dd { margin: 0; font-weight: 600; text-align: right; }
+.link { font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: .25em; color: #FFD43B; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); }
+.step { display: grid; gap: .6rem; align-content: start; padding-top: 1.2rem; border-top: 3px solid var(--ink); }
+.step__n { font-family: var(--display); font-variation-settings: "wdth" 80; font-weight: 800; font-size: 3.6rem; line-height: .9; color: var(--accent); }
+.step p { color: var(--muted); }
+
+.facts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.facts span { padding: .45rem .9rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-weight: 600; font-size: .98rem; }
+
+.clients { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-family: var(--display); font-variation-settings: "wdth" 80; font-weight: 740; font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); letter-spacing: -0.02em; line-height: 1.2; }
+.clients li { display: flex; align-items: center; gap: .6rem; }
+.clients li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); flex: none; }
+
+.close { text-align: left; display: grid; gap: 1.4rem; justify-items: start; }
+.close p { color: var(--muted); font-size: 1.1rem; max-width: 40ch; }
+.phone { font-variant-numeric: tabular-nums; }
+
+.foot { border-top: 1px solid var(--line); padding-block: 1.6rem; color: var(--muted); font-size: .95rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
+
+@media (max-width: 800px) {
+  .hero__grid, .places, .steps { grid-template-columns: minmax(0, 1fr); }
+  .hero__text .btn, .close .btn { width: 100%; }
+  .video { max-width: 20rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap"><img src="logo.svg" alt="Impacta Mídia" translate="no"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1>Quem passa pela Estrada da Colônia vê a sua marca</h1>
+        <p class="lede">Dois telões de LED, em Parelheiros e no Jardim Silveira, mostram o seu anúncio o dia inteiro para quem circula perto do seu negócio. Veja em 24 segundos como funciona.</p>
+        <a class="btn" href="https://wa.me/5511975270071?text=Ol%C3%A1%21%20Vi%20a%20apresenta%C3%A7%C3%A3o%20dos%20tel%C3%B5es%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com a Impacta no WhatsApp</a>
+      </div>
+      <div class="video">
+        <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Apresentação dos telões de LED da Impacta Mídia">
+          <source src="apresentacao.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--band" id="onde">
+    <div class="wrap">
+      <div class="head">
+        <h2>Onde ficam os telões</h2>
+        <p>Os dois ficam na Estrada da Colônia Mário Reimberg Christe, em pontos de grande movimento, e funcionam 24 horas por dia.</p>
+      </div>
+      <div class="places">
+        <article class="place">
+          <h3>Telão Parelheiros</h3>
+          <p class="num">160 mil<small>pessoas por mês</small></p>
+          <p>Número 313, no centro de Parelheiros. Fica no caminho do terminal de ônibus, em frente às Grandes Lojas.</p>
+          <dl class="specs">
+            <div><dt>Tamanho</dt><dd>2 m de largura × 1 m de altura</dd></div>
+            <div><dt>Funcionamento</dt><dd>24 horas</dd></div>
+          </dl>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Estr.+da+Col%C3%B4nia+M%C3%A1rio+Reimberg+Christe%2C+313%2C+Parelheiros%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener">Ver o local no mapa</a>
+        </article>
+        <article class="place">
+          <h3>Telão Jardim Silveira</h3>
+          <p class="num">120 mil<small>pessoas por mês</small></p>
+          <p>Número 1352. É o ponto principal dos ônibus e o local de retirada do Mercado Livre.</p>
+          <dl class="specs">
+            <div><dt>Tamanho</dt><dd>1,2 m de largura × 1,4 m de altura</dd></div>
+            <div><dt>Funcionamento</dt><dd>24 horas</dd></div>
+          </dl>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Estr.+da+Col%C3%B4nia+M%C3%A1rio+Reimberg+Christe%2C+1352%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener">Ver o local no mapa</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--surface">
+    <div class="wrap">
+      <div class="head">
+        <h2>Como o anúncio funciona</h2>
+        <p>Você manda o material e a gente cuida do resto, tudo pelo WhatsApp.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__n" aria-hidden="true">1</span>
+          <h3>Escolha o telão</h3>
+          <p>Você diz em qual dos dois quer aparecer e combinamos o plano.</p>
+        </li>
+        <li class="step">
+          <span class="step__n" aria-hidden="true">2</span>
+          <h3>Envie a sua arte</h3>
+          <p>Pode ser um vídeo pronto ou só a imagem da promoção. Se for imagem, a gente anima para você.</p>
+        </li>
+        <li class="step">
+          <span class="step__n" aria-hidden="true">3</span>
+          <h3>Entre no ar</h3>
+          <p>Seu anúncio roda o dia todo, junto com os outros anunciantes, e o suporte continua pelo mesmo WhatsApp.</p>
+        </li>
+      </ol>
+      <p class="facts" aria-label="Formato do anúncio">
+        <span>Vídeo de 10 a 50 segundos</span>
+        <span>Ou até 5 vídeos de 10 segundos</span>
+        <span>No ar 24 horas por dia</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <h2>Quem já anunciou nos telões</h2>
+        <p>Comércios e serviços da região que usam ou já usaram os telões da Impacta Mídia.</p>
+      </div>
+      <ul class="clients" translate="no">
+        <li>ISP Fibra</li>
+        <li>Padaria Pão do Pastor</li>
+        <li>BL Bebidas</li>
+        <li>NMG Tapeçaria</li>
+        <li>Revendas Gráfica e Brindes</li>
+        <li>Terra Natur</li>
+        <li>Trendstock</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--surface">
+    <div class="wrap close">
+      <h2>Quer ver como a sua marca ficaria no telão?</h2>
+      <p>Mande uma mensagem e a gente prepara uma prévia com o seu negócio.</p>
+      <a class="btn" href="https://wa.me/5511975270071?text=Ol%C3%A1%21%20Vi%20a%20apresenta%C3%A7%C3%A3o%20dos%20tel%C3%B5es%20e%20quero%20ver%20como%20minha%20marca%20ficaria." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <p class="phone">WhatsApp (11) 97527-0071</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span translate="no">Impacta Mídia</span>
+    <span>Estrada da Colônia, Parelheiros, São Paulo</span>
+  </div>
+</footer>
+
+</body>
+</html>
